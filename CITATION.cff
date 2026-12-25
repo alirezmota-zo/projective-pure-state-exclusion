@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the manuscript."
+title: "Projective measurements attain optimal pure-state exclusion"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+license: CC-BY-4.0
+keywords:
+  - quantum information
+  - state exclusion
+  - projective measurements
+  - antidistinguishability
+  - factor width
+  - fidelity
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Projective measurements attain optimal pure-state exclusion"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint; AI assistance disclosed in manuscript."

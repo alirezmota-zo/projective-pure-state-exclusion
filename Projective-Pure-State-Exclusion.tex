@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,hyperref,xcolor}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Projective measurements attain optimal pure-state exclusion},pdfauthor={Ali Reza Motavalli}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FW}{\operatorname{FW}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{Projective measurements attain optimal pure-state exclusion}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\begin{center}\textit{For Zohre}\end{center}
+\vspace{-0.6em}
+\begin{abstract}
+We prove that, for any number of pure states not exceeding the Hilbert-space dimension, a projective measurement attains the minimum average exclusion error among all positive-operator-valued measurements, for arbitrary priors. Perfect exclusion is included, without an auxiliary Hilbert space. The bound on the number of states is sharp. The proof combines a unitary second-variation argument, a positive-inertia bound and an exact dual certificate. A borderline five-dimensional case is resolved by a spectral commutator identity; dimension three uses explicit Gram factorization. As a matrix consequence, every positive semidefinite matrix of factor width at most $d-1$ admits a square $d\times d$ zero-diagonal Gram factor. The minimum exclusion error is also the attained squared Bures distance to this cone, or equivalently a normalized optimal-fidelity expression.
+\end{abstract}
+
+\section{Introduction and statement}
+
+A source prepares one of $n$ pure states $\psi_i\in\C^d$ with probabilities $p_i$. An exclusion measurement whose outcome is $i$ declares that state $\psi_i$ was not prepared. Its error probability is the probability of a false declaration. Exclusion and its zero-error form, antidistinguishability, admit semidefinite formulations and have operational and foundational applications \cite{Bandyopadhyay,Johnston}. Molina \cite{Molina} posed the perfect-exclusion question for $n\le d$ pure states: does existence of an excluding POVM imply existence of an excluding projective measurement? He established the equivalence for three pure states in three dimensions. Exact solutions are also known for group-generated ensembles \cite{Diebra}.
+
+We work with arbitrary complex columns $x_i\in\C^d$, which absorb the prior probabilities via $x_i=\sqrt{p_i}\psi_i$ in the normalized physical problem. Let
+\[
+ X=[x_1\ \cdots\ x_n],\qquad A_i=x_ix_i^*.
+\]
+The star denotes conjugate transpose. Let $\mathcal M_{d,n}$ be the POVMs, namely the $n$-tuples of positive semidefinite $M_i$ with $\sum_i M_i=I_d$. A projective measurement also satisfies $M_iM_j=\delta_{ij}M_i$. The exclusion cost is
+\[
+ \mathcal E_X(M)=\sum_{i=1}^n\Tr(A_iM_i).
+\]
+All costs are real and nonnegative. Columns may be unnormalized, dependent, repeated or zero; zero measurement effects are allowed.
+
+\begin{theorem}[Projective optimality]\label{thm:main}
+For every pair of integers $1\le n\le d$ and every $X\in\C^{d\times n}$, there exists a projective measurement $P\in\mathcal M_{d,n}$ such that
+\[
+ \mathcal E_X(P)\le \mathcal E_X(M)\qquad (M\in\mathcal M_{d,n}).
+\]
+For $n=d$, the measurement can be chosen as a rank-one projection on each outcome.
+\end{theorem}
+
+Thus no auxiliary Hilbert space or generalized measurement is necessary to attain the optimal exclusion probability in this model. The statement concerns minimum average error, not only feasibility at zero. It does not assert that an arbitrary POVM can be simulated by projective measurements, that mixed-state exclusion has the same property, or that arbitrary ensembles with $n>d$ have this property.
+
+The proof first handles square, nonsingular column matrices. We obtain a Hermitian price matrix at a projective minimum, whose inertia controls whether the projective minimum is already a global POVM minimum. The decisive estimate is a comparison between the positive index of a quadratic form and the real codimension of a linear constraint. One borderline dimension needs a sharper argument. In dimension three we instead use the geometry of positive semidefinite matrices supported on pairs of coordinates. Compactness removes the nonsingularity assumption, and a label-grouping argument handles $n<d$.
+
+\section{The variational certificate}
+
+For a square column matrix $X$, a rank-one projective measurement is specified by a unitary $U$ with columns $u_i$. Its cost is
+\[
+ f_X(U)=\sum_i|u_i^*x_i|^2=\sum_i|(U^*X)_{ii}|^2.
+\]
+The unitary group is compact, so a minimizer exists. Set $G=U^*X$. Changing the phases of the $u_i$ leaves the measurement unchanged and permits us to take
+\[
+ z_i=G_{ii}\ge0,\qquad H=G\Diag(z_1,\ldots,z_d).
+\]
+We write $\diag$ for the vector of diagonal entries and $\Diag$ for formation of a diagonal matrix. At a zero projective minimum the theorem is immediate from nonnegativity of POVM costs. In the rest of this section suppose that the projective minimum is positive and $X$ is nonsingular.
+
+\begin{lemma}[Stationarity and second variation]\label{lem:var}
+The matrix $H$ is Hermitian. For every skew-Hermitian matrix $K$,
+\[
+ 0\le \sum_i |(KG)_{ii}|^2+\operatorname{Re}\Tr(K^2H).
+ \tag{2.1}\label{eq:hessian}
+\]
+\end{lemma}
+\begin{proof}
+For real $t$, $e^{tK}$ is unitary. The scalar function $g(t)=\sum_i|(e^{tK}G)_{ii}|^2$ therefore has a minimum at zero. Differentiating yields
+\[
+ g'(0)=2\operatorname{Re}\Tr(KH),\qquad
+ \tfrac12g''(0)=\sum_i|(KG)_{ii}|^2+\operatorname{Re}\Tr(K^2H).
+\]
+The first derivative vanishes for every skew-Hermitian $K$. Taking $K=H^*-H$ gives
+\[
+ 2\operatorname{Re}\Tr((H^*-H)H)=\norm{H-H^*}_F^2,
+\]
+where $\norm{\cdot}_F$ is the Frobenius norm. Hence $H=H^*$. Nonnegativity of the second derivative proves \eqref{eq:hessian}.
+\end{proof}
+
+\begin{lemma}[Elimination of zero overlaps]\label{lem:zero}
+At a positive projective minimum for a nonsingular $X$, all $z_i$ are strictly positive.
+\end{lemma}
+\begin{proof}
+Suppose that some $z_i=0$. Partition the indices into $P=\{i:z_i>0\}$ and the nonempty set $Z=\{i:z_i=0\}$. Since the cost is positive, $P$ is nonempty. The columns of $H$ indexed by $Z$ vanish, and Hermiticity gives the same statement for rows. In this order,
+\[
+ G=\begin{pmatrix}A&B\\0&D\end{pmatrix},\qquad
+ H=\begin{pmatrix}H_P&0\\0&0\end{pmatrix}.
+\]
+Here $D$ has zero diagonal and is nonsingular because $G$ is nonsingular. In particular it has a nonzero off-diagonal entry. Fix $p\in P$, so $(H_P)_{pp}=z_p^2>0$.
+
+Choose a vector $v\in\C^{|Z|}$ and a skew-Hermitian matrix $S$ on the $Z$-block with
+\[
+ v\ne0,\qquad v_j B_{pj}+(SD)_{jj}=0\quad(j\in Z).
+ \tag{2.2}\label{eq:cancel}
+\]
+Such a choice always exists. If some $B_{pj}=0$, take $v=e_j$ and $S=0$. Otherwise choose a nonzero $D_{ij}$ with $i\ne j$, let $S=e_je_i^*-e_ie_j^*$, and take $v_j=-(SD)_{jj}/B_{pj}$ at every coordinate. The chosen off-diagonal entry ensures $v\ne0$.
+
+Let $V=v e_p^*$ and $K=\begin{pmatrix}0&-V^*\\V&S\end{pmatrix}$. This matrix is skew-Hermitian, and block multiplication gives $\diag(KG)=0$ by \eqref{eq:cancel}. On the other hand,
+\[
+ \Tr(K^2H)=-\Tr(V^*VH_P)=-z_p^2\norm{v}^2<0.
+\]
+This contradicts \eqref{eq:hessian}.
+\end{proof}
+
+Consequently, $H$ is invertible, since both $G$ and $\Diag(z)$ are invertible. Its trace is $\sum_i z_i^2>0$, and its diagonal entries are strictly positive.
+
+\begin{lemma}[A dual certificate from one positive eigenvalue]\label{lem:dual}
+If $H$ has exactly one positive eigenvalue, then the rank-one projective minimizer $U$ attains the minimum over all POVMs.
+\end{lemma}
+\begin{proof}
+For each $i$, write $g_i=Ge_i=He_i/z_i$. Place coordinate $i$ first and write
+\[
+ H=\begin{pmatrix}a&b^*\\b&C\end{pmatrix},\qquad a=z_i^2>0.
+\]
+Congruence by an invertible triangular matrix identifies the inertia of $H$ with that of $a\oplus(C-bb^*/a)$. Since $H$ has just one positive eigenvalue, $C-bb^*/a$ is negative semidefinite. It follows that
+\[
+ g_ig_i^*-H=
+ \begin{pmatrix}0&0\\0&bb^*/a-C\end{pmatrix}\succeq0.
+\]
+Thus $Y=UHU^*$ satisfies $A_i-Y\succeq0$ simultaneously for all $i$. For any POVM $M$,
+\[
+ \mathcal E_X(M)-\Tr Y
+ =\sum_i\Tr((A_i-Y)M_i)\ge0.
+\]
+Finally $\Tr Y=\Tr H=\sum_i z_i^2=f_X(U)$. This proves the claimed optimality without an assumption about existence of an optimal dual solution.
+\end{proof}
+
+The problem has now reduced to proving that $H$ cannot have two or more positive eigenvalues at a positive projective minimum.
+
+\section{An inertia obstruction}
+
+The real vector space $\mathcal U_d=\{K:K^*=-K\}$ has dimension $d^2$. On it consider the real quadratic form and linear map
+\[
+ q(K)=\Tr(K^*KH),\qquad L(K)=\diag(KH)\in\C^d.
+\]
+Because $H$ is Hermitian, $q$ is real. The real part of $\Tr(KH)$ vanishes, so $\operatorname{rank}_{\R}L\le 2d-1$. Since $G=H\Diag(1/z_i)$, the equation $L(K)=0$ implies $\diag(KG)=0$. The second variation then becomes
+\[
+ \tfrac12g''(0)=-q(K).
+\]
+In particular, $q$ is nonpositive on $\ker L$.
+
+\begin{lemma}[Positive index]\label{lem:index}
+Let the positive eigenvalues of $H$ be $\lambda_1\ge\cdots\ge\lambda_p>0$ and its negative eigenvalues be $-\nu_1,\ldots,-\nu_m$, where $\nu_j>0$ and $p+m=d$. The positive index of $q$ is
+\[
+ I_+(q)=p^2+2C_+,
+ \qquad C_+=\#\{(i,j):\lambda_i>\nu_j\}.
+ \tag{3.1}\label{eq:index}
+\]
+If $I_+(q)\ge2d$, the second-variation condition is violated.
+\end{lemma}
+\begin{proof}
+In an orthonormal eigenbasis of $H$, a diagonal imaginary coordinate contributes its signed eigenvalue to the quadratic form. An off-diagonal pair has two real coordinates, each with coefficient equal to the sum of the two signed eigenvalues. The positive-positive pairs and positive diagonal terms give $p^2$, the positive-negative pairs give $2C_+$, and no negative-negative pair contributes. This proves \eqref{eq:index}. A positive subspace of dimension $\ge2d$ intersects $\ker L$ in a nonzero vector because the codimension of that kernel is at most $2d-1$. The resulting positive vector contradicts nonpositivity on $\ker L$.
+\end{proof}
+
+\begin{lemma}[Counting except the borderline case]\label{lem:count}
+Suppose $H$ is invertible and $\Tr H>0$. If $p\ge2$ and $d\ne3$, then $I_+(q)\ge2d$ except possibly when
+\[
+ d=5,\quad p=3,\quad m=2,\qquad
+ \nu_1,\nu_2\ge\lambda_1.
+ \tag{3.2}\label{eq:exception}
+\]
+In this exceptional case $I_+(q)=9$.
+\end{lemma}
+\begin{proof}
+The positive trace condition says $\sum_j\nu_j<\sum_i\lambda_i$. At most $p-1$ of the negative magnitudes can be at least $\lambda_1$.
+
+If $p=2$ and $m\ge2$, then either every $\nu_j<\lambda_1$, so $C_+\ge m$, or one $\nu_j\ge\lambda_1$. In the latter case the sum of the remaining magnitudes is less than $\lambda_2$, so $C_+\ge2(m-1)\ge m$. In either case $4+2C_+\ge2d$. With $m=0$ the conclusion holds directly, and $m=1$ is dimension three.
+
+If $p=3$ and $m\ge3$, at most one magnitude at least $\lambda_1$ implies $C_+\ge m-1$. If two are at least $\lambda_1$, the sum of the remaining magnitudes is less than $\lambda_2+\lambda_3-\lambda_1\le\lambda_3$, yielding $C_+\ge3(m-2)\ge m-1$. Thus $9+2C_+\ge2d+1$. For $m=0,1$, $9\ge2d$. For $m=2$, even one strict crossing is enough, leaving only \eqref{eq:exception}.
+
+If $p\ge4$, the largest positive eigenvalue beats at least $\max(0,m-p+1)$ negative magnitudes. When $m\ge p-1$,
+\[
+ I_+(q)\ge p^2+2(m-p+1)=2d+p^2-4p+2\ge2d.
+\]
+When $m<p-1$, $p^2\ge2(p+m)=2d$. These cases exhaust $p\ge2$.
+\end{proof}
+
+The argument includes dimension two; in dimension one there cannot be more than one positive eigenvalue. For dimensions other than three and five, Lemmas \ref{lem:index} and \ref{lem:count} complete the necessary inertia argument. In five dimensions the possible equality of the positive index and constraint rank demands a different estimate.
+
+\section{The borderline five-dimensional case}
+
+Assume now the exceptional configuration \eqref{eq:exception}, and recall that the physical diagonal $H_{kk}>0$ by Lemma \ref{lem:zero}. Equip $\mathcal U_5$ with the real Frobenius inner product $\langle K,J\rangle=\operatorname{Re}\Tr(K^*J)$. The self-adjoint operator representing $q$ is
+\[
+ Q(K)=\tfrac12(HK+KH).
+\]
+It acts on the two real coordinates of an off-diagonal skew pair with signed eigenvalues $h_a,h_b$ by $(h_a+h_b)/2$, and on imaginary diagonal coordinates by $h_a$. Its positive index is nine. Write $\mathcal U_5=E_+\oplus E_0\oplus E_-$ for its positive, zero and negative spectral subspaces.
+
+If $L$ is not injective on $E_+$, we have the desired positive vector in $\ker L$. Otherwise its restriction maps $E_+$ onto $\operatorname{range}L$ (both have dimension nine, as $\operatorname{rank}L\le9$). If $L$ does not vanish on $E_0$, take $K_0\in E_0$ with $L(K_0)\ne0$ and choose $K_+\in E_+$ with $L(K_+)=L(K_0)$. Then $K_+-K_0\in\ker L$ and $q(K_+-K_0)=q(K_+)>0$. Hence it suffices to consider the case
+\[
+ L(E_0)=0.\tag{4.1}\label{eq:radical}
+\]
+
+For equal opposite eigenvalues $\lambda_a=\nu_b$, with orthonormal eigenvectors $v_a,w_b$, the two skew matrices
+\[
+ v_aw_b^*-w_bv_a^*,\qquad
+ \mathrm i(v_aw_b^*+w_bv_a^*)
+\]
+belong to $E_0$. Computing their diagonals after right multiplication by $H$ and applying \eqref{eq:radical} gives
+\[
+ v_{a,k}\overline{w_{b,k}}=0\qquad\text{for all }k.
+ \tag{4.2}\label{eq:neutral}
+\]
+Thus every real diagonal matrix has zero spectral matrix entries on neutral positive-negative pairs.
+
+\begin{lemma}[The five-dimensional commutator estimate]\label{lem:five}
+Under \eqref{eq:exception} and the strictly positive physical diagonal condition, $\ker L$ contains a vector $K$ with $q(K)>0$.
+\end{lemma}
+\begin{proof}
+After the reductions above, let $D$ be a real diagonal matrix, identified with its diagonal vector in $\C^5$ equipped with its real inner product. The adjoint of $L$ on that vector is
+\[
+ L^*D=\tfrac12(DH-HD).
+\]
+Indeed, the real trace pairing with $D$ is $\operatorname{Re}\Tr(DKH)$, and projection of $DH$ onto the skew-Hermitian matrices gives the displayed formula.
+
+Let $Q^+$ be the inverse of $Q$ on $E_+\oplus E_-$ and zero on $E_0$. By \eqref{eq:radical}, $L^*D$ is orthogonal to $E_0$, so the skew matrix $K_D=Q^+L^*D$ satisfies $QK_D=L^*D$. In particular it is $q$-orthogonal to $\ker L$. In the orthonormal spectral coordinates of $H$, denote the entries of $D$ by $\widetilde D_{ab}$. Calculation of the two real coordinates of each skew off-diagonal pair gives
+\[
+ q(K_D)=
+ \sum_{\substack{a<b\\h_a+h_b\ne0}}
+ \frac{(h_a-h_b)^2}{h_a+h_b}|\widetilde D_{ab}|^2.
+ \tag{4.3}\label{eq:comm}
+\]
+There is no diagonal contribution.
+
+Sum \eqref{eq:comm} over the five coordinate matrices $D=e_ke_k^*$. Put $\Lambda=\lambda_1$ and $p_k=\sum_{a=1}^3|v_{a,k}|^2$, the diagonal of the positive spectral projection. By \eqref{eq:exception},
+\[
+ 0<H_{kk}\le\Lambda p_k-\Lambda(1-p_k),
+\]
+so $1/2<p_k\le1$ and $\sum_k p_k=3$. Writing $p_k=1/2+u_k$ gives $u_k\ge0$, $\sum_k u_k=1/2$, hence
+\[
+ \sum_k p_k^2=\tfrac54+\tfrac12+\sum_k u_k^2\le2,
+ \qquad \sum_k p_k(1-p_k)\ge1.
+ \tag{4.4}\label{eq:p}
+\]
+For positive-positive pairs the coefficient in \eqref{eq:comm} is at most $\Lambda$. Their total squared spectral entries summed over the coordinate matrices are at most
+\[
+ \sum_k \sum_{a<b\le3}|v_{a,k}|^2|v_{b,k}|^2
+ =\tfrac12\sum_k\left(p_k^2-\sum_{a=1}^3|v_{a,k}|^4\right)
+ \le\tfrac13\sum_k p_k^2\le\tfrac23.
+\]
+For strict positive-negative pairs the coefficient equals
+$-(\lambda_a+\nu_b)^2/(\nu_b-\lambda_a)\le-\Lambda$.
+Their total squared spectral entries are $\sum_k p_k(1-p_k)$, because the omitted neutral pairs contribute zero by \eqref{eq:neutral}. Negative-negative coefficients are nonpositive. Using \eqref{eq:p}, we therefore obtain
+\[
+ \sum_{k=1}^5 q(K_{e_ke_k^*})\le\tfrac23\Lambda-\Lambda
+ =-\tfrac13\Lambda<0.
+\]
+Some $K_D$ is strictly negative. It is not in $\ker L$, since $q(K_D)=\langle D,LK_D\rangle<0$.
+
+If $q$ were nonpositive on $\ker L$, that subspace would have dimension at least $25-9=16$. Adjoining $K_D$ would give a nonpositive subspace of dimension at least 17, by its $q$-orthogonality to the kernel. But projection onto $E_0\oplus E_-$ is injective on any nonpositive subspace: otherwise a nonzero vector in $E_+$ would belong to it. Since $\dim(E_0\oplus E_-)=16$, this is impossible. Thus $\ker L$ contains a positive vector.
+\end{proof}
+
+This resolves the remaining case of Lemma \ref{lem:count}. Combining Lemmas \ref{lem:var}--\ref{lem:five} with the positive trace of $H$ proves that it has exactly one positive eigenvalue at a positive projective minimum in every dimension other than three. By Lemma \ref{lem:dual}, for nonsingular square matrices in those dimensions the projective minimum is globally optimal.
+
+\section{Dimension three: exact Gram compression}
+
+A Hermitian matrix is said to have factor width at most $r$ if it is a sum of positive semidefinite matrices each supported on a principal set of at most $r$ indices. In dimension three, grouping the PSD factors by their omitted coordinate expresses a factor-width-two matrix as a sum of three PSD matrices supported respectively on the three coordinate pairs. We require the following exact compression, which retains complex phases as well as magnitudes.
+
+\begin{lemma}[Square realization in dimension three]\label{lem:fw2}
+If a $3\times3$ Hermitian matrix $H$ has factor width at most two, there exists $Z\in\C^{3\times3}$ with $Z_{ii}=0$ and $Z^*Z=H$.
+\end{lemma}
+\begin{proof}
+Let the diagonal entries of $H$ be $d_1,d_2,d_3$, and let $A=|H_{12}|^2$, $B=|H_{13}|^2$, $C=|H_{23}|^2$. A pair-supported decomposition gives allocations
+\[
+ 0\le x\le d_1,\quad 0\le y\le d_2,\quad 0\le v\le d_3,
+ \qquad A\le xy,\ B\le(d_1-x)v,\ C\le(d_2-y)(d_3-v).
+ \tag{5.1}\label{eq:alloc}
+\]
+We show that all three product inequalities may be made equalities.
+
+First take $A,B,C>0$. At any feasible $(x_0,y_0,v_0)$ we have $0<x_0<d_1$ and $d_2x_0-A>0$. The polynomial
+\[
+ F(x)=[d_3(d_2x-A)-Cx](d_1-x)-B(d_2x-A)
+\]
+is nonnegative at $x_0$: indeed, $A\le x_0 y_0$ and $C\le(d_2-y_0)(d_3-v_0)$ give $Cx_0\le(d_2x_0-A)(d_3-v_0)$, and then $B\le(d_1-x_0)v_0$. But $F(d_1)=-B(d_2d_1-A)<0$. The intermediate value theorem gives a root $x'$ in $[x_0,d_1)$. Taking $y'=A/x'$ and $v'=B/(d_1-x')$ gives $0\le y'<d_2$ and $v'\ge0$. The root equation gives $(d_2-y')(d_3-v')=C$; therefore $v'\le d_3$. This establishes the equalities.
+
+For completeness, if one modulus vanishes, relabel so $A=0$. When $B=0$, choose $(x',y',v')=(d_1,0,d_3-C/d_2)$ if $d_2>0$. If $d_2=0$, feasibility forces $C=0$, and $(d_1,0,d_3)$ works. If $B>0$, $d_1>0$ and $v'=B/d_1\le v_0\le d_3$. For $C=0$, choose $x'=0$, $y'=d_2$. For $C>0$, we have $d_3>v'$ and $C\le d_2(d_3-v')$; choose $x'=0$ and $y'=d_2-C/(d_3-v')$. Each displayed allocation is nonnegative, satisfies the appropriate diagonal bounds, and gives all equalities in \eqref{eq:alloc}.
+
+These equalities specify three PSD pair blocks of rank at most one, with their original complex off-diagonal entries. Each admits a one-row Gram factor: for nonnegative $a,b$ and complex $c$ with $ab=|c|^2$, take entries $\sqrt a,c/\sqrt a$ if $a>0$, or $0,\sqrt b$ if $a=0$ (then $c=0$). Place the factor of each pair in the row indexed by its omitted coordinate. The resulting matrix $Z$ is square with zero diagonal and $Z^*Z=H$.
+\end{proof}
+
+We use the following two elementary facts about Gram factors. If two matrices of the same shape have equal column Gram matrices, their column spans admit an isometry taking each column of the first to the corresponding column of the second. This extends to a unitary on their common row space by extending orthonormal bases. If their row dimensions differ, and the second is at least as large as the first, first embed the smaller row space isometrically into the larger one and apply the same argument. Also, for a square contraction $C$ (that is, $C^*C\preceq I$) and any square matrix $A$, some unitary $U$ satisfies
+\[
+ \operatorname{Re}\Tr(C^*A)\le\operatorname{Re}\Tr(U^*A).
+ \tag{5.2}\label{eq:round}
+\]
+For example, take a polar factorization $A=UP$ with $P\succeq0$ and $U$ unitary, extended arbitrarily on zero singular directions. In an eigenbasis of $P$, the diagonal entries of $C^*U$ have real parts at most one, so \eqref{eq:round} follows.
+
+Now let $M$ be any POVM for three states in three dimensions. Define an isometry $V:\C^3\to\C^9$ by
+\[
+ Vx=(M_1^{1/2}x,M_2^{1/2}x,M_3^{1/2}x).
+\]
+Write $T=VX$ and construct a matrix $Z_t$ of the same shape by zeroing, for every column $i$, the entries in row block $i$. Then
+\[
+ \norm{T-Z_t}_F^2=\mathcal E_X(M).
+\]
+Each row of $Z_t$ omits one of the three coordinates, so Lemma \ref{lem:fw2} yields a square zero-diagonal $Z$ with $Z^*Z=Z_t^*Z_t$. Equal-Gram extension supplies an isometry $W:\C^3\to\C^9$ such that $WZ=Z_t$. The operator $C=V^*W$ is a contraction. Apply \eqref{eq:round} to the matrix $XZ^*$ to obtain a unitary $U$ with
+\[
+ \operatorname{Re}\Tr(X^*UZ)\ge\operatorname{Re}\Tr(T^*Z_t).
+\]
+Since $\norm X_F=\norm T_F$ and $\norm Z_F=\norm{Z_t}_F$, this proves
+\[
+ f_X(U)\le\norm{U^*X-Z}_F^2
+ =\norm{X-UZ}_F^2\le\norm{T-Z_t}_F^2=\mathcal E_X(M).
+\]
+The first inequality uses $\diag Z=0$. A single minimizing unitary $U_0$ therefore achieves cost at most that of every POVM. This proof does not require $X$ or the Gram factors to be nonsingular.
+
+\section{Completion and matrix consequences}
+
+\begin{proof}[Completion of Theorem \ref{thm:main}]
+We have proved the square theorem for nonsingular data in all dimensions, and for all data in dimension three. To include singular matrices in the other dimensions, approximate $X$ by nonsingular matrices $X_k\to X$. For instance, take scalar shifts avoiding the finitely many zeros of $t\mapsto\det(X+tI)$. For each choose a unitary $U_k$ attaining the global POVM optimum. Compactness of the unitary group provides a convergent subsequence with unitary limit $U$. For every fixed POVM $M$, continuity gives
+\[
+ f_X(U)=\lim_k f_{X_k}(U_k)\le\lim_k\mathcal E_{X_k}(M)=\mathcal E_X(M).
+\]
+The same subsequence works for every $M$, since its choice did not depend on $M$. This proves square optimality, including zero or dependent columns.
+
+For $n<d$, choose a surjection $g:\{1,\ldots,d\}\to\{1,\ldots,n\}$ and form the square matrix with column $j$ equal to $x_{g(j)}$. Each repeated column retains its original weight. Any $n$-label POVM extends to a $d$-label POVM of the same cost by assigning the original effect to one preimage label and zeros to the other preimages. Conversely, grouping any $d$-label POVM according to $g$ yields an $n$-label POVM of the same cost. Applying the square theorem gives orthogonal rank-one projections $Q_j$ with minimum cost. The grouped effects
+\[
+ P_i=\sum_{j:g(j)=i}Q_j
+\]
+are pairwise orthogonal projections summing to the identity. Their cost is the square optimum and is at most that of any original $n$-label POVM.
+\end{proof}
+
+\begin{corollary}[Perfect exclusion]\label{cor:perfect}
+For $1\le n\le d$ pure states, an excluding POVM with zero error on each preparation exists if and only if a projective measurement with zero error on each preparation exists.
+\end{corollary}
+\begin{proof}
+Take strictly positive priors for all preparations. Zero average error is then equivalent to every individual error being zero, since the summands are nonnegative. Theorem \ref{thm:main} gives the forward implication, and every projective measurement is a POVM.
+\end{proof}
+
+\subsection{Sharpness of the bound on the number of states}
+
+The condition $n\le d$ in Theorem \ref{thm:main} cannot be relaxed to $n\le d+1$. We give a cyclic example with an exact equality condition for every perfectly excluding POVM. Group-generated state exclusion is studied more generally in \cite{Diebra}; the construction here records the scope boundary of our theorem.
+
+\begin{corollary}[Sharp dimension threshold]\label{cor:sharp}
+For every $d\ge2$ there exist $d+1$ normalized pure states in $\C^d$ that can be perfectly excluded by a POVM, but not by any projective measurement, even allowing zero effects and projections of arbitrary rank.
+\end{corollary}
+\begin{proof}
+Write $m=d-1$, $\omega=e^{2\pi\mathrm i/(d+1)}$ and
+\[
+ a=(m,1,\ldots,1)^\top,\qquad v=(1,-1,\ldots,-1)^\top,\qquad
+ D=\Diag(1,\omega,\ldots,\omega^{d-1}).
+\]
+The $d+1$ states are $\psi_j=D^ja/\sqrt{m(m+1)}$, $j=0,\ldots,d$. They are unit vectors because $\norm a^2=m^2+m$. The effects
+\[
+ M_j=\frac{D^jvv^*D^{-j}}{d+1}
+\]
+sum to $I_d$ by the roots-of-unity orthogonality of the $d$ distinct rows; their diagonal sums are one. Moreover $v^*a=m-m=0$, so they perfectly exclude the corresponding states.
+
+To show that no projective measurement works, take any perfectly excluding POVM $N_j=R_j^*R_j$. Its zero error gives $R_jD^ja=0$. For each $j$ and row index $\ell$ let $b_{j\ell,k}=(R_jD^j)_{\ell k}$, where $0\le k\le m$. Then
+\[
+ m b_{j\ell,0}+\sum_{k=1}^{m}b_{j\ell,k}=0,\qquad
+ \sum_{j,\ell}|b_{j\ell,k}|^2=1\quad(0\le k\le m).
+\]
+The second identity follows from $\sum_j R_j^*R_j=I_d$ and the unit-modulus phases. Consequently,
+\[
+ \sum_{j,\ell}\sum_{k=1}^m|b_{j\ell,k}+b_{j\ell,0}|^2
+ =2m+2\operatorname{Re}\sum_{j,\ell}\overline{b_{j\ell,0}}\sum_{k=1}^m b_{j\ell,k}
+ =0.
+\]
+Every row is therefore proportional to $v^*$, and $N_j$ is a nonnegative multiple of $D^jvv^*D^{-j}$. But for distinct labels $j,k$, the supporting vectors have nonzero inner product:
+\[
+ (D^jv)^*D^kv=\sum_{r=0}^{d-1}\omega^{r(k-j)}
+ =-\omega^{d(k-j)}\ne0.
+\]
+No two nonzero effects of this prescribed form can be orthogonal. A projective POVM could thus have at most one nonzero effect, which has rank at most one and cannot sum to $I_d$ for $d\ge2$. This proves the assertion.
+\end{proof}
+
+\subsection{A square matrix factorization}
+We next record a consequence with no measurement model in its statement. The connection of antidistinguishability with factor width (also called $(d-1)$-incoherence for a $d$-label Gram matrix) is established in \cite{Johnston}. The following statement concerns the existence of one square Gram factor of prescribed zero pattern rather than a sum of pair- or subset-supported factors.
+
+\begin{corollary}[Square Gram compression]\label{cor:gram}
+For $d\ge2$ and a Hermitian matrix $H\in\C^{d\times d}$, the following are equivalent:
+\begin{enumerate}
+ \item $H$ has factor width at most $d-1$.
+ \item $H=Z^*Z$ for a square $Z\in\C^{d\times d}$ with $Z_{ii}=0$ for all $i$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If such a square factor exists, the outer products of its rows constitute a positive semidefinite decomposition with each row missing its own coordinate.
+
+Conversely group the PSD factors by any one omitted coordinate, writing $H=\sum_i H_i$ with $H_i\succeq0$ and $H_ie_i=0$. This grouping is permissible because each original support excludes at least one index. Put $X=H^{1/2}$ and stack matrices $H_i^{1/2}$ into a tall matrix $T$. Then $T^*T=\sum_iH_i=H=X^*X$, so an isometry $V$ from the original $d$-dimensional space to the $d^2$-dimensional row space satisfies $VX=T$. Moreover $H_i^{1/2}e_i=0$ because its squared norm is $(H_i)_{ii}=0$. Consequently block $i$ of column $i$ of $T$ is zero. Let $\Pi_i$ be the orthogonal projection onto row block $i$, and put $M_i=V^*\Pi_iV$. These effects form a POVM and have zero exclusion cost on $X$. Theorem \ref{thm:main} for $n=d$ supplies a unitary $U$ with $\diag(U^*X)=0$. Taking $Z=U^*X$ gives $Z^*Z=H$.
+\end{proof}
+
+The corollary includes singular matrices and vanishing coordinate weights. It turns a decomposition over arbitrarily many supported PSD matrices into precisely $d$ rank-at-most-one row factors, with one assigned omission per row. The result is specific to the support threshold $d-1$.
+
+\subsection{A fidelity characterization of the minimum error}
+
+For $d\ge2$, let $\mathcal F_{d-1}$ be the positive semidefinite factor-width-$(d-1)$ cone defined above, and let $\mathcal S_{d-1}$ be its trace-one section. Define the root fidelity of positive semidefinite matrices by
+\[
+ f(G,H)=\Tr\sqrt{G^{1/2}HG^{1/2}},
+ \qquad b(G,H)=\Tr G+\Tr H-2f(G,H).
+\]
+Here $b$ is the squared Bures expression, also used on matrices that are not trace one. For density matrices we use the squared fidelity convention $F(\rho,\sigma)=f(\rho,\sigma)^2$. Geometric coherence defined by maximal fidelity to a free-state set has a discrimination interpretation for the diagonal free-state set \cite{XiongWu}. The factor-width cone instead gives an exclusion characterization.
+
+\begin{corollary}[Exact Bures and fidelity formulas]\label{cor:fidelity}
+Let $X\in\C^{d\times d}$, $G=X^*X$ and $e(X)=\min_{M\in\mathcal M_{d,d}}\mathcal E_X(M)$. Both extrema below are attained:
+\[
+ e(X)=\min_{H\in\mathcal F_{d-1}} b(G,H).
+ \tag{6.1}\label{eq:bures}
+\]
+If $s=\Tr G>0$, write $\rho=G/s$. The normalized minimum exclusion cost is
+\[
+ \frac{e(X)}{s}=1-\max_{\sigma\in\mathcal S_{d-1}}F(\rho,\sigma).
+ \tag{6.2}\label{eq:fidelity}
+\]
+\end{corollary}
+\begin{proof}
+Corollary \ref{cor:gram} represents every $H\in\mathcal F_{d-1}$ as $Z^*Z$ with $\diag Z=0$. For fixed $Z$, equal-Gram extension identifies $X$ with $G^{1/2}$ up to a left unitary. The unitary trace maximization from \eqref{eq:round}, applied to $ZG^{1/2}$, therefore gives the attained identity
+\[
+ \min_{U\text{ unitary}}\norm{U^*X-Z}_F^2
+ =\Tr G+\Tr H-2\Tr\sqrt{G^{1/2}HG^{1/2}}=b(G,H).
+\]
+Every such distance is at least $e(X)$, since $\diag Z=0$ makes it at least the projective cost, and the latter is at least the unrestricted POVM optimum. Conversely take a projective minimizer $U_0$ from Theorem \ref{thm:main} and erase the diagonal of $U_0^*X$ to obtain $Z_0$. Its squared distance is exactly $e(X)$, and $Z_0^*Z_0\in\mathcal F_{d-1}$. This proves \eqref{eq:bures}, including attainment.
+
+For $t\ge0$ and $\sigma\in\mathcal S_{d-1}$, homogeneity of the positive semidefinite square root gives
+\[
+ b(s\rho,t\sigma)
+ =s+t-2\sqrt{st}\,f(\rho,\sigma)
+ =s(1-F(\rho,\sigma))+\big(\sqrt t-\sqrt s\,f(\rho,\sigma)\big)^2.
+\]
+Its minimum along each ray is attained at $t=sF(\rho,\sigma)$. Any nonzero minimizer in \eqref{eq:bures} normalizes to a member of $\mathcal S_{d-1}$, whose fidelity must be maximal by ray minimization. If the zero matrix is a minimizer, then $e(X)=s$, so ray minimization forces $F(\rho,\sigma)=0$ for every $\sigma\in\mathcal S_{d-1}$. This section is nonempty for $d\ge2$, as it contains coordinate projectors. Either way the maximum is attained, proving \eqref{eq:fidelity}.
+\end{proof}
+
+For normalized prior-weighted columns, $s=1$ and \eqref{eq:fidelity} is the optimal probability of exclusion error. These formulas concern the full minimum average error, rather than only membership in the cone at zero error. In particular, the right side of \eqref{eq:fidelity} is the geometric fidelity-based measure relative to the states of factor width at most $d-1$.
+
+\section*{Formal verification}
+
+The accompanying Lean development formalizes the finite-dimensional complex matrix statements, including arbitrary zero or dependent columns and arbitrary positive dimensions. The principal declarations are
+\begin{quote}
+\small\ttfamily
+PureExclusion.universal\_square\_exclusion\\
+PureExclusion.universal\_pure\_state\_exclusion\\
+PureExclusion.universal\_perfect\_exclusion\\
+PureExclusion.sc\_scope\_sharp\_normalized\\
+PureExclusion.factor\_width\_square\\
+PureExclusion.factor\_width\_support\_card\_square\\
+PureExclusion.exclusion\_bures\_min\\
+PureExclusion.exclusion\_fidelity\_max
+\end{quote}
+The square theorem is an actual simultaneous comparison against every valid POVM, not an equality conditional on existence of a supplied minimizer or certificate. Its extension to fewer labels has actual projection multiplication identities. The perfect-exclusion declaration gives the individual zero-cost identities. The normalized cyclic counterexample formalizes sharpness for every $d\ge2$ with $d+1$ pure columns. The Gram theorem formalizes both grouped omitted-coordinate PSD decompositions and the conventional formulation as arbitrary finite sums of vector outer products with support cardinality at most $d-1$. The Bures and normalized fidelity declarations provide attained minimizers and maximizers, respectively, with the same exact POVM optimum. The formal development uses Mathlib's spectral and finite-dimensional analytic infrastructure; it contains the exponential unitary variations, constructive zero-block contradiction, positive-index count, exceptional five-dimensional matrix argument, three-dimensional Gram compression and unitary rounding, compactness extension, and label grouping. These principal declarations depend only on the standard Lean axioms of propositional extensionality, classical choice and quotient soundness. The toolchain is Lean 4.34.1 with Mathlib. Table \ref{tab:proofmap} identifies the relevant source modules; exact dependency pins and replay information are supplied with the proof archive.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{.21\linewidth}p{.73\linewidth}@{}}
+\textbf{Part of proof}&\textbf{Lean source modules}\\[.3em]
+Section 2 & \texttt{Variation}, \texttt{VariationTrace}, \texttt{ZeroBlockDirection},\\
+& \texttt{ZeroDiagonal}, \texttt{OnePositiveSlack}, \texttt{ExclusionTransport}\\[.3em]
+Sections 3--4 & \texttt{SkewSpectralPositive}, \texttt{CrossingCounts}, \texttt{HermitianInertiaTrichotomy}, \texttt{LowDimInertia}, \texttt{FiveTraceAdjoint}, \texttt{FiveInverseMatrix}, \texttt{FiveNeutralMatrix}, \texttt{FiveNegativeDirection}\\[.3em]
+Section 5 & \texttt{FW2Scalar}, \texttt{FW2Gram}, \texttt{MaskedFW2}, \texttt{MatrixGramIso}, \texttt{RectangularGram}, \texttt{ContractionTraceRounding}, \texttt{LowDimExclusion}\\[.3em]
+Section 6 & \texttt{ExclusionCompactness}, \texttt{ExclusionPadding}, \texttt{PureStateExclusion}, \texttt{PerfectExclusion}, \texttt{FactorWidthSquare}, \texttt{FactorWidthSupport}, \texttt{FactorWidthSupportCard}, \texttt{ExclusionBures}, \texttt{ExclusionFidelity}, \texttt{ScopeCyclic}, \texttt{ScopeRigidity}, \texttt{ScopeNoPVM}, \texttt{ScopeNormalized}\\
+\end{tabular}
+\caption{Selected source modules connecting the written arguments to their formal statements.}
+\label{tab:proofmap}
+\end{table}
+
+\section*{Acknowledgments}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting.
+
+\begin{thebibliography}{99}
+\bibitem{Bandyopadhyay}
+S. Bandyopadhyay, R. Jain, J. Oppenheim, and C. Perry,
+Conclusive exclusion of quantum states,
+\emph{Phys. Rev. A} \textbf{89}, 022336 (2014).
+\href{https://doi.org/10.1103/PhysRevA.89.022336}{doi:10.1103/PhysRevA.89.022336}.
+
+\bibitem{Molina}
+A. Molina, POVMs are equivalent to projections for perfect state exclusion of three pure states in three dimensions,
+\emph{Quantum} \textbf{3}, 117 (2019).
+\href{https://doi.org/10.22331/q-2019-01-25-117}{doi:10.22331/q-2019-01-25-117}.
+
+\bibitem{Johnston}
+N. Johnston, V. Russo, and J. Sikora,
+Tight bounds for antidistinguishability and circulant sets of pure quantum states,
+\emph{Quantum} \textbf{9}, 1622 (2025).
+\href{https://doi.org/10.22331/q-2025-02-04-1622}{doi:10.22331/q-2025-02-04-1622}.
+
+\bibitem{Diebra}
+A. Diebra, S. Llorens, E. Bagan, G. Sentís, and R. Muñoz-Tapia,
+Quantum state exclusion for group-generated ensembles of pure states,
+\emph{Phys. Rev. Research} \textbf{8}, L012001 (2026).
+\href{https://doi.org/10.1103/2k5d-bprn}{doi:10.1103/2k5d-bprn}.
+\bibitem{XiongWu}
+C. Xiong and J. Wu, Geometric coherence and quantum state discrimination,
+\emph{J. Phys. A: Math. Theor.} \textbf{51}, 414005 (2018).
+\href{https://doi.org/10.1088/1751-8121/AAC979}{doi:10.1088/1751-8121/AAC979}.
+
+\end{thebibliography}
+\end{document}
