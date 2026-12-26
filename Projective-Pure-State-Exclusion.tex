@@ -21,13 +21,10 @@ pdftitle={Projective measurements attain optimal pure-state exclusion},pdfauthor
 \newcommand{\FW}{\operatorname{FW}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \title{Projective measurements attain optimal pure-state exclusion}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
-\vspace{-2.0em}
-\begin{center}\textit{For Zohre}\end{center}
-\vspace{-0.6em}
 \begin{abstract}
 We prove that, for any number of pure states not exceeding the Hilbert-space dimension, a projective measurement attains the minimum average exclusion error among all positive-operator-valued measurements, for arbitrary priors. Perfect exclusion is included, without an auxiliary Hilbert space. The bound on the number of states is sharp. The proof combines a unitary second-variation argument, a positive-inertia bound and an exact dual certificate. A borderline five-dimensional case is resolved by a spectral commutator identity; dimension three uses explicit Gram factorization. As a matrix consequence, every positive semidefinite matrix of factor width at most $d-1$ admits a square $d\times d$ zero-diagonal Gram factor. The minimum exclusion error is also the attained squared Bures distance to this cone, or equivalently a normalized optimal-fidelity expression.
 \end{abstract}
@@ -268,6 +265,8 @@ This resolves the remaining case of Lemma \ref{lem:count}. Combining Lemmas \ref
 
 A Hermitian matrix is said to have factor width at most $r$ if it is a sum of positive semidefinite matrices each supported on a principal set of at most $r$ indices. In dimension three, grouping the PSD factors by their omitted coordinate expresses a factor-width-two matrix as a sum of three PSD matrices supported respectively on the three coordinate pairs. We require the following exact compression, which retains complex phases as well as magnitudes.
 
+For the following three-dimensional result, compare Johnston, Moein and Plosker \cite[Corollary~2 and Section~5.2]{JMP}. Their factor-width rank formula gives three rows when every entry is nonzero. Each row must account for a different off-diagonal pair, so row permutation puts the omitted entries on the diagonal. The general case follows by adding a small positive multiple of the sum of the three all-ones pair blocks, avoiding the finitely many possible cancellations, and taking a convergent subsequence of the bounded Gram factors. We include a direct allocation proof, including the zero patterns.
+
 \begin{lemma}[Square realization in dimension three]\label{lem:fw2}
 If a $3\times3$ Hermitian matrix $H$ has factor width at most two, there exists $Z\in\C^{3\times3}$ with $Z_{ii}=0$ and $Z^*Z=H$.
 \end{lemma}
@@ -342,7 +341,7 @@ Take strictly positive priors for all preparations. Zero average error is then e
 
 \subsection{Sharpness of the bound on the number of states}
 
-The condition $n\le d$ in Theorem \ref{thm:main} cannot be relaxed to $n\le d+1$. We give a cyclic example with an exact equality condition for every perfectly excluding POVM. Group-generated state exclusion is studied more generally in \cite{Diebra}; the construction here records the scope boundary of our theorem.
+The condition $n\le d$ in Theorem \ref{thm:main} cannot be relaxed to $n\le d+1$. The example below lies at equality in the circulant feasibility criterion of Johnston, Russo and Sikora \cite[Theorem~5.1]{Johnston}. See also \cite{Diebra} for group-generated ensembles. We use the equality constraints on every excluding measurement to rule out a projective realization in the given dimension.
 
 \begin{corollary}[Sharp dimension threshold]\label{cor:sharp}
 For every $d\ge2$ there exist $d+1$ normalized pure states in $\C^d$ that can be perfectly excluded by a POVM, but not by any projective measurement, even allowing zero effects and projections of arbitrary rank.
@@ -404,6 +403,8 @@ For $d\ge2$, let $\mathcal F_{d-1}$ be the positive semidefinite factor-width-$(
  \qquad b(G,H)=\Tr G+\Tr H-2f(G,H).
 \]
 Here $b$ is the squared Bures expression, also used on matrices that are not trace one. For density matrices we use the squared fidelity convention $F(\rho,\sigma)=f(\rho,\sigma)^2$. Geometric coherence defined by maximal fidelity to a free-state set has a discrimination interpretation for the diagonal free-state set \cite{XiongWu}. The factor-width cone instead gives an exclusion characterization.
+
+The right-hand side of \eqref{eq:fidelity} is the geometric $d$-coherence of Regula et al.\ \cite[Proposition~7 and Eqs.~(16)--(17)]{Regula}. In their convex-roof formulation the pure-state cost is the least squared coordinate. In a rank-one refinement of an exclusion measurement the rows of the measured matrix form a Gram decomposition, and assigning each row to a least coordinate gives this cost. Conversely, equal-Gram extension after padding realizes a row decomposition by an isometry. The argument below also realizes the optimum with one orthonormal measurement vector per label.
 
 \begin{corollary}[Exact Bures and fidelity formulas]\label{cor:fidelity}
 Let $X\in\C^{d\times d}$, $G=X^*X$ and $e(X)=\min_{M\in\mathcal M_{d,d}}\mathcal E_X(M)$. Both extrema below are attained:
@@ -468,7 +469,9 @@ Section 6 & \texttt{ExclusionCompactness}, \texttt{ExclusionPadding}, \texttt{Pu
 \end{table}
 
 \section*{Acknowledgments}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with focused mathematical critique.
 
 \begin{thebibliography}{99}
 \bibitem{Bandyopadhyay}
@@ -498,5 +501,7 @@ C. Xiong and J. Wu, Geometric coherence and quantum state discrimination,
 \emph{J. Phys. A: Math. Theor.} \textbf{51}, 414005 (2018).
 \href{https://doi.org/10.1088/1751-8121/AAC979}{doi:10.1088/1751-8121/AAC979}.
 
+\bibitem{JMP} N. Johnston, S. Moein and S. Plosker, The factor width rank of a matrix, \emph{Linear Algebra Appl.} \textbf{716}, 32--59 (2025). \href{https://arxiv.org/abs/2405.11556v2}{arXiv:2405.11556v2}.
+\bibitem{Regula} B. Regula, M. Piani, M. Cianciaruso, T. R. Bromley, A. Streltsov and G. Adesso, Converting multilevel nonclassicality into genuine multipartite entanglement, \emph{New J. Phys.} \textbf{20}, 033012 (2018). \href{https://arxiv.org/abs/1704.04153}{arXiv:1704.04153}.
 \end{thebibliography}
 \end{document}
