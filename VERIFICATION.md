@@ -1,6 +1,8 @@
 # Verification scope
 
-The accompanying archive contains 61 Lean source modules, the complete local dependency graph, source checksums, replay script, and strict compilation and native-checker logs. The eight main theorem endpoints are:
+The formal proof follows the variational argument in Sections 2–6. The 27 December revision adds a written deduction in Section 1 from the perfect-exclusion theorem and semidefinite duality. The Lean proofs of the weighted theorem and its consequences are unchanged. No separate Lean proof of that deduction is included.
+
+The accompanying archive contains 61 Lean source modules, the complete local dependency graph, source checksums, replay script, and the original compilation log and aggregate trust-zero check. The eight main theorem endpoints are:
 
 - `PureExclusion.universal_square_exclusion`
 - `PureExclusion.universal_pure_state_exclusion`
@@ -11,7 +13,7 @@ The accompanying archive contains 61 Lean source modules, the complete local dep
 - `PureExclusion.exclusion_bures_min`
 - `PureExclusion.exclusion_fidelity_max`
 
-The actual simultaneous POVM comparison, singular inputs, fewer-than-dimension label grouping, sharp normalized cyclic example, conventional support-cardinality formulation, and attained Bures/fidelity formulas are formalized. The fresh source-only compilation and trust-zero native replay passed. The endpoints depend only on propositional extensionality, classical choice, and quotient soundness.
+The actual simultaneous POVM comparison, singular inputs, fewer-than-dimension label grouping, sharp normalized cyclic example, conventional support-cardinality formulation, and attained Bures/fidelity formulas are formalized. The archived run compiled the 61 sources and checked the aggregate endpoint with `--trust=0`. The endpoints depend only on propositional extensionality, classical choice, and quotient soundness.
 
 Lean 4.34.1; Mathlib pin d13f23b723b8a846827a245b89c10fc7d3f11612. Obtain a built Mathlib checkout at that pin and make the matching Lean executable available on PATH. Extract the archive and run:
 

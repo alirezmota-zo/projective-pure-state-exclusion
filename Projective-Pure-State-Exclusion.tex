@@ -1,15 +1,21 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm]{geometry}
 \usepackage{lmodern}
-\renewcommand{\encodingdefault}{TU}
-\DeclareMathSizes{10}{10}{8}{6}
-\DeclareMathSizes{12}{10}{8}{6}
 \usepackage{amsmath,amsthm,amssymb,hyperref,xcolor}
-\definecolor{linkblue}{RGB}{20,92,146}
-\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}
+\hypersetup{hidelinks,
 pdftitle={Projective measurements attain optimal pure-state exclusion},pdfauthor={Ali Reza Motavalli}}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -21,17 +27,21 @@ pdftitle={Projective measurements attain optimal pure-state exclusion},pdfauthor
 \newcommand{\FW}{\operatorname{FW}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \title{Projective measurements attain optimal pure-state exclusion}
-\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
-\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}\\[14pt]\small\itshape For Zohre\\[8pt]}
+\date{Revised 27 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that, for any number of pure states not exceeding the Hilbert-space dimension, a projective measurement attains the minimum average exclusion error among all positive-operator-valued measurements, for arbitrary priors. Perfect exclusion is included, without an auxiliary Hilbert space. The bound on the number of states is sharp. The proof combines a unitary second-variation argument, a positive-inertia bound and an exact dual certificate. A borderline five-dimensional case is resolved by a spectral commutator identity; dimension three uses explicit Gram factorization. As a matrix consequence, every positive semidefinite matrix of factor width at most $d-1$ admits a square $d\times d$ zero-diagonal Gram factor. The minimum exclusion error is also the attained squared Bures distance to this cone, or equivalently a normalized optimal-fidelity expression.
+For $n\le d$ pure states in dimension $d$ with arbitrary priors, a projective measurement attains the minimum average exclusion error over all positive-operator-valued measurements. Yu and Higuchi established the perfect-exclusion case and the corresponding square Gram factorization with zero diagonal. We derive the weighted result by combining perfect exclusion with the exclusion dual of Bandyopadhyay et al. We also give a variational proof using a positive-inertia bound, a five-dimensional commutator identity and a three-dimensional Gram factorization. A family of $d+1$ states shows sharpness for each $d\ge2$. For $n=d\ge2$ the minimum error is the attained squared Bures distance of the Gram matrix to the factor-width-$(d-1)$ cone. For nonzero inputs the normalized error equals geometric $d$-coherence.
 \end{abstract}
+
+\noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini provided focused mathematical critique of the original work. OpenAI Codex assisted with the literature review, the short duality argument in Section~1, editing and typesetting.
 
 \section{Introduction and statement}
 
 A source prepares one of $n$ pure states $\psi_i\in\C^d$ with probabilities $p_i$. An exclusion measurement whose outcome is $i$ declares that state $\psi_i$ was not prepared. Its error probability is the probability of a false declaration. Exclusion and its zero-error form, antidistinguishability, admit semidefinite formulations and have operational and foundational applications \cite{Bandyopadhyay,Johnston}. Molina \cite{Molina} posed the perfect-exclusion question for $n\le d$ pure states: does existence of an excluding POVM imply existence of an excluding projective measurement? He established the equivalence for three pure states in three dimensions. Exact solutions are also known for group-generated ensembles \cite{Diebra}.
+
+Yu~\cite[Theorem~1 and Corollary~1]{Yu} answered Molina's question for every $n\le d$, including dependent and zero columns in the square theorem. Higuchi~\cite[Lemma~1 and Corollary~3]{Higuchi} obtained the perfect-exclusion conclusion over both the real and complex fields by cyclic rank reduction. Both works also yield the square Gram factorization in Corollary~\ref{cor:gram}. The step from perfect exclusion to minimization with positive error is derived below from the dual optimality conditions of Bandyopadhyay et al.~\cite{Bandyopadhyay}.
 
 We work with arbitrary complex columns $x_i\in\C^d$, which absorb the prior probabilities via $x_i=\sqrt{p_i}\psi_i$ in the normalized physical problem. Let
 \[
@@ -53,7 +63,34 @@ For $n=d$, the measurement can be chosen as a rank-one projection on each outcom
 
 Thus no auxiliary Hilbert space or generalized measurement is necessary to attain the optimal exclusion probability in this model. The statement concerns minimum average error, not only feasibility at zero. It does not assert that an arbitrary POVM can be simulated by projective measurements, that mixed-state exclusion has the same property, or that arbitrary ensembles with $n>d$ have this property.
 
-The proof first handles square, nonsingular column matrices. We obtain a Hermitian price matrix at a projective minimum, whose inertia controls whether the projective minimum is already a global POVM minimum. The decisive estimate is a comparison between the positive index of a quadratic form and the real codimension of a linear constraint. One borderline dimension needs a sharper argument. In dimension three we instead use the geometry of positive semidefinite matrices supported on pairs of coordinates. Compactness removes the nonsingularity assumption, and a label-grouping argument handles $n<d$.
+The variational proof first handles square, nonsingular column matrices. We obtain a Hermitian price matrix at a projective minimum, whose inertia controls whether the projective minimum is already a global POVM minimum. The decisive estimate is a comparison between the positive index of a quadratic form and the real codimension of a linear constraint. One borderline dimension needs a sharper argument. In dimension three we instead use the geometry of positive semidefinite matrices supported on pairs of coordinates. Compactness removes the nonsingularity assumption, and a label-grouping argument handles $n<d$.
+
+\subsection*{A short deduction from perfect exclusion and SDP duality}
+
+Here is a direct proof of Theorem~\ref{thm:main} using the perfect-exclusion theorem of Yu and the semidefinite program of Bandyopadhyay et al. The variational proof in Sections~2--6 gives a separate route to the same conclusion.
+
+\paragraph{Zero minimum.}
+The POVM set is compact, so the minimum is attained. If it is zero, positivity gives $\|M_i^{1/2}x_i\|^2=0$ and hence $M_ix_i=0$ for every label. Append $d-n$ copies of $x_1$ with zero effects. Yu's theorem~\cite[Theorem~1]{Yu} gives an orthonormal basis whose $i$th vector is orthogonal to the corresponding column. Group the last $d-n$ basis projections with the first. This gives zero cost and leaves every projection rank one when $n=d$. This case includes every input having a zero column, since one can assign the identity to that label.
+
+\paragraph{Positive minimum.}
+Let $S=\operatorname{span}\{x_1,\ldots,x_n\}$. Compression to $S$ preserves costs, and a POVM on $S$ extends at the same cost by assigning $S^\perp$ to one label. All columns are nonzero. With $t=\sum_i\|x_i\|^2$, the ensemble has priors $\|x_i\|^2/t$ and states $x_i/\|x_i\|$. Multiplication by $t$ restores our cost and rescales the dual variable in the exclusion program of Bandyopadhyay et al.~\cite[Theorem~1, Eqs.~(11)--(12) and Appendix~B]{Bandyopadhyay}.
+
+On $S$ the Lagrangian for $\sum_i M_i=I_S$ is
+$\Tr Y+\sum_i\Tr((A_i-Y)M_i)$. Taking its infimum over positive semidefinite matrices gives the dual
+\[
+ \max_{Y=Y^*}\ \Tr Y \qquad\text{subject to}\qquad Y\preceq A_i\quad (1\le i\le n).
+\]
+Both problems are strictly feasible, with $M_i=I_S/n$ and $Y=-I_S$. Slater's theorem gives an optimal $Y$ with trace equal to the positive minimum. For any optimal POVM on $S$ the gap is the sum of the squared Hilbert--Schmidt norms of $(A_i-Y)^{1/2}M_i^{1/2}$. Thus $(A_i-Y)M_i=0$ for every $i$.
+
+Since $\Tr Y>0$, take a unit eigenvector $u$ of $Y$ with eigenvalue $\lambda>0$. If $v$ is a unit vector in $\ker Y$, then $u,v$ are orthogonal. With $\alpha_i=u^*x_i$ and $\beta_i=v^*x_i$, positivity of the compressed slack gives
+\[
+ 0\le\det\begin{pmatrix}|\alpha_i|^2-\lambda&\alpha_i\overline{\beta_i}\\
+ \overline{\alpha_i}\beta_i&|\beta_i|^2\end{pmatrix}
+ =-\lambda|\beta_i|^2.
+\]
+Consequently $v$ is orthogonal to every $x_i$, which is impossible in $S$. Thus $Y$ is invertible on $S$. Every $w\in\ker(A_i-Y)$ satisfies $w=(x_i^*w)Y^{-1}x_i$. Complementary slackness now gives $\operatorname{rank}M_i\le1$.
+
+Write $M_i=a_ia_i^*$, allowing $a_i=0$. Completeness makes $w\mapsto(a_i^*w)_{i=1}^n$ an isometry from $S$ into $\C^n$. Embed $\C^n$ as the first $n$ coordinates of $\C^d$ and extend this isometry to a unitary on $\C^d$ by completing orthonormal bases. Pull back the coordinate projections. The first $n$ compress to the $M_i$, and the remaining projections compress to zero. Group those remaining projections with the first label. This preserves the optimal cost on every input column and gives rank one at each label when $n=d$.
 
 \section{The variational certificate}
 
@@ -332,6 +369,8 @@ For $n<d$, choose a surjection $g:\{1,\ldots,d\}\to\{1,\ldots,n\}$ and form the 
 are pairwise orthogonal projections summing to the identity. Their cost is the square optimum and is at most that of any original $n$-label POVM.
 \end{proof}
 
+We recover the perfect-exclusion equivalence of Yu~\cite[Corollary~1]{Yu} and Higuchi~\cite[Corollary~3]{Higuchi}.
+
 \begin{corollary}[Perfect exclusion]\label{cor:perfect}
 For $1\le n\le d$ pure states, an excluding POVM with zero error on each preparation exists if and only if a projective measurement with zero error on each preparation exists.
 \end{corollary}
@@ -341,7 +380,7 @@ Take strictly positive priors for all preparations. Zero average error is then e
 
 \subsection{Sharpness of the bound on the number of states}
 
-The condition $n\le d$ in Theorem \ref{thm:main} cannot be relaxed to $n\le d+1$. The example below lies at equality in the circulant feasibility criterion of Johnston, Russo and Sikora \cite[Theorem~5.1]{Johnston}. See also \cite{Diebra} for group-generated ensembles. We use the equality constraints on every excluding measurement to rule out a projective realization in the given dimension.
+The condition $n\le d$ in Theorem \ref{thm:main} cannot be relaxed to $n\le d+1$. For $d=2$ the construction is the qubit trine~\cite[p.~3]{Higuchi}. Its Bloch vectors average to zero and no pair is antipodal, giving the qubit separation discussed by Caves, Fuchs and Schack~\cite[Eq.~(11) and the surrounding discussion]{CFS} and Molina~\cite[p.~2]{Molina}. For general $d$ the example lies at equality in the circulant feasibility criterion of Johnston, Russo and Sikora \cite[Theorem~5.1]{Johnston}. See also \cite{Diebra} for group-generated ensembles. We use the equality constraints on every excluding measurement to rule out a projective realization in the given dimension.
 
 \begin{corollary}[Sharp dimension threshold]\label{cor:sharp}
 For every $d\ge2$ there exist $d+1$ normalized pure states in $\C^d$ that can be perfectly excluded by a POVM, but not by any projective measurement, even allowing zero effects and projections of arbitrary rank.
@@ -378,7 +417,7 @@ No two nonzero effects of this prescribed form can be orthogonal. A projective P
 \end{proof}
 
 \subsection{A square matrix factorization}
-We next record a consequence with no measurement model in its statement. The connection of antidistinguishability with factor width (also called $(d-1)$-incoherence for a $d$-label Gram matrix) is established in \cite{Johnston}. The following statement concerns the existence of one square Gram factor of prescribed zero pattern rather than a sum of pair- or subset-supported factors.
+We next record a consequence with no measurement model in its statement. The connection of antidistinguishability with factor width (also called $(d-1)$-incoherence for a $d$-label Gram matrix) is established in \cite{Johnston}. The square compression below is Yu's Theorem~2~\cite{Yu} in matrix form. Given $H=\sum_i w_iw_i^*$ with $(w_i)_i=0$, put $w_i^*$ in row $i$ of $Z$. Higuchi's scalar-axis rank reduction~\cite[Lemma~1 and Section~3]{Higuchi} gives the same assigned omissions. We include the derivation from Theorem~\ref{thm:main}.
 
 \begin{corollary}[Square Gram compression]\label{cor:gram}
 For $d\ge2$ and a Hermitian matrix $H\in\C^{d\times d}$, the following are equivalent:
@@ -439,7 +478,7 @@ For normalized prior-weighted columns, $s=1$ and \eqref{eq:fidelity} is the opti
 
 \section*{Formal verification}
 
-The accompanying Lean development formalizes the finite-dimensional complex matrix statements, including arbitrary zero or dependent columns and arbitrary positive dimensions. The principal declarations are
+The Lean development follows the variational proof in Sections~2--6. The short duality argument in Section~1 is a written proof. The development formalizes the finite-dimensional complex matrix statements, including arbitrary zero or dependent columns and arbitrary positive dimensions. The principal declarations are
 \begin{quote}
 \small\ttfamily
 PureExclusion.universal\_square\_exclusion\\
@@ -458,32 +497,39 @@ The square theorem is an actual simultaneous comparison against every valid POVM
 \small
 \begin{tabular}{@{}p{.21\linewidth}p{.73\linewidth}@{}}
 \textbf{Part of proof}&\textbf{Lean source modules}\\[.3em]
-Section 2 & \texttt{Variation}, \texttt{VariationTrace}, \texttt{ZeroBlockDirection},\\
-& \texttt{ZeroDiagonal}, \texttt{OnePositiveSlack}, \texttt{ExclusionTransport}\\[.3em]
-Sections 3--4 & \texttt{SkewSpectralPositive}, \texttt{CrossingCounts}, \texttt{HermitianInertiaTrichotomy}, \texttt{LowDimInertia}, \texttt{FiveTraceAdjoint}, \texttt{FiveInverseMatrix}, \texttt{FiveNeutralMatrix}, \texttt{FiveNegativeDirection}\\[.3em]
-Section 5 & \texttt{FW2Scalar}, \texttt{FW2Gram}, \texttt{MaskedFW2}, \texttt{MatrixGramIso}, \texttt{RectangularGram}, \texttt{ContractionTraceRounding}, \texttt{LowDimExclusion}\\[.3em]
-Section 6 & \texttt{ExclusionCompactness}, \texttt{ExclusionPadding}, \texttt{PureStateExclusion}, \texttt{PerfectExclusion}, \texttt{FactorWidthSquare}, \texttt{FactorWidthSupport}, \texttt{FactorWidthSupportCard}, \texttt{ExclusionBures}, \texttt{ExclusionFidelity}, \texttt{ScopeCyclic}, \texttt{ScopeRigidity}, \texttt{ScopeNoPVM}, \texttt{ScopeNormalized}\\
+Section 2 & \rightskip=0pt plus 1fil\relax\texttt{Variation}, \texttt{VariationTrace}, \texttt{ZeroBlockDirection},\\
+& \rightskip=0pt plus 1fil\relax\texttt{ZeroDiagonal}, \texttt{OnePositiveSlack}, \texttt{ExclusionTransport}\\[.3em]
+Sections 3--4 & \rightskip=0pt plus 1fil\relax\texttt{SkewSpectralPositive}, \texttt{CrossingCounts}, \texttt{HermitianInertiaTrichotomy}, \texttt{LowDimInertia}, \texttt{FiveTraceAdjoint}, \texttt{FiveInverseMatrix}, \texttt{FiveNeutralMatrix}, \texttt{FiveNegativeDirection}\\[.3em]
+Section 5 & \rightskip=0pt plus 1fil\relax\texttt{FW2Scalar}, \texttt{FW2Gram}, \texttt{MaskedFW2}, \texttt{MatrixGramIso}, \texttt{RectangularGram}, \texttt{ContractionTraceRounding}, \texttt{LowDimExclusion}\\[.3em]
+Section 6 & \rightskip=0pt plus 1fil\relax\texttt{ExclusionCompactness}, \texttt{ExclusionPadding}, \texttt{PureStateExclusion}, \texttt{PerfectExclusion}, \texttt{FactorWidthSquare}, \texttt{FactorWidthSupport}, \texttt{FactorWidthSupportCard}, \texttt{ExclusionBures}, \texttt{ExclusionFidelity}, \texttt{ScopeCyclic}, \texttt{ScopeRigidity}, \texttt{ScopeNoPVM}, \texttt{ScopeNormalized}\\
 \end{tabular}
 \caption{Selected source modules connecting the written arguments to their formal statements.}
 \label{tab:proofmap}
 \end{table}
-
-\section*{Acknowledgments}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
-
-\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with focused mathematical critique.
 
 \begin{thebibliography}{99}
 \bibitem{Bandyopadhyay}
 S. Bandyopadhyay, R. Jain, J. Oppenheim, and C. Perry,
 Conclusive exclusion of quantum states,
 \emph{Phys. Rev. A} \textbf{89}, 022336 (2014).
-\href{https://doi.org/10.1103/PhysRevA.89.022336}{doi:10.1103/PhysRevA.89.022336}.
+\href{https://doi.org/10.1103/PhysRevA.89.022336}{doi:10.1103/PhysRevA.89.022336}. \href{https://arxiv.org/abs/1306.4683}{arXiv:1306.4683}.
 
 \bibitem{Molina}
 A. Molina, POVMs are equivalent to projections for perfect state exclusion of three pure states in three dimensions,
 \emph{Quantum} \textbf{3}, 117 (2019).
 \href{https://doi.org/10.22331/q-2019-01-25-117}{doi:10.22331/q-2019-01-25-117}.
+
+\bibitem{Yu}
+Y. Yu, Projective measurements suffice for perfect exclusion of at most $d$ pure states in dimension $d$, Zenodo (4 December 2026).
+\href{https://doi.org/10.5281/zenodo.24841296}{doi:10.5281/zenodo.24841296}.
+
+\bibitem{Higuchi}
+J. R. Higuchi, Cyclic rank reduction and same-space lifts for weak projection signs, version 0.2.1, Zenodo (18 December 2026).
+\href{https://doi.org/10.5281/zenodo.25407694}{doi:10.5281/zenodo.25407694}.
+
+\bibitem{CFS}
+C. M. Caves, C. A. Fuchs and R. Schack, Conditions for compatibility of quantum-state assignments, \emph{Phys. Rev. A} \textbf{66}, 062111 (2002).
+\href{https://doi.org/10.1103/PhysRevA.66.062111}{doi:10.1103/PhysRevA.66.062111}.
 
 \bibitem{Johnston}
 N. Johnston, V. Russo, and J. Sikora,
